@@ -1,0 +1,19 @@
+{
+  "name": "laobank-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LaoBank Simulator - a mock banking and payment API sandbox (virtual money only)",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend && npm install --prefix merchant-callback-server",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:merchant": "npm run dev --prefix merchant-callback-server",
+    "dev": "concurrently -n api,web,merchant -c blue,green,magenta \"npm:dev:backend\" \"npm:dev:frontend\" \"npm:dev:merchant\"",
+    "seed": "npm run seed --prefix backend",
+    "typecheck": "npm run typecheck --prefix backend && npm run typecheck --prefix frontend && npm run typecheck --prefix merchant-callback-server",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend && npm run build --prefix merchant-callback-server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
